@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>14 Mahaveer Collection</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>14 Mahaveer Collection</h1>
+
+    <h2>Find Your Best Outfit</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="number"
+            name="height"
+            step="0.1"
+            placeholder="Height"
+            required
+        >
+
+        <label for="skin-tone">Skin Tone</label>
+        <select id="skin-tone" name="skin_tone" required>
+            <option value="">Select Skin Tone</option>
+            <option value="warm">Warm</option>
+            <option value="cool">Cool</option>
+            <option value="neutral">Neutral</option>
+        </select>
+
+        <label for="body-shape">Body Shape</label>
+        <select id="body-shape" name="body_shape" required>
+            <option value="">Select Body Shape</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="triangle">Triangle</option>
+            <option value="inverted_triangle">
+                Inverted Triangle
+            </option>
+            <option value="oval">Oval</option>
+        </select>
+
+        <label for="shirt-style">Shirt Style</label>
+        <select id="shirt-style" name="shirt_style" required>
+            <option value="">Select Shirt Style</option>
+            <option value="casual">Casual</option>
+            <option value="formal">Formal</option>
+            <option value="trendy">Trendy</option>
+            <option value="traditional">Traditional</option>
+            <option value="streetwear">Streetwear</option>
+        </select>
+
+        <label for="pant-style">Pant Style</label>
+        <select id="pant-style" name="pant_style" required>
+            <option value="">Select Pant Style</option>
+            <option value="jeans">Jeans</option>
+            <option value="chinos">Chinos</option>
+            <option value="straight">Straight</option>
+            <option value="cargo">Cargo</option>
+            <option value="relaxed">Relaxed</option>
+        </select>
+
+        <label for="occasion">Occasion</label>
+        <select id="occasion" name="occasion" required>
+            <option value="">Select Occasion</option>
+            <option value="casual">Casual</option>
+            <option value="college">College</option>
+            <option value="office">Office</option>
+            <option value="party">Party</option>
+            <option value="wedding">Wedding</option>
+            <option value="date">Date</option>
+            <option value="festival">Festival</option>
+        </select>
+
+        <button type="submit">
+            Recommend My Outfit
+        </button>
+    </form>
+
+</body>
+</html>

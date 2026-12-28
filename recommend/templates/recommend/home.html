@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 Mahaveer Collection | AI Fashion</title>
+    <link rel="stylesheet" href="{% static 'recommend/css/home.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'shop_home' %}" class="brand">
+        <span class="brand-mark">⌂</span>
+        <span><strong>14 Mahaveer</strong><small>Collection</small></span>
+    </a>
+
+    <nav class="nav-links">
+        <a class="active" href="{% url 'shop_home' %}">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="{% url 'llm_recommendation' %}">AI Stylist ✨</a>
+        <a href="#products">Shop</a>
+        <a href="#tryon">Try-On</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <div class="search-box">
+            <input id="productSearch" type="search" placeholder="Search clothes, styles...">
+            <span>⌕</span>
+        </div>
+        <a href="{% url 'wishlist_page' %}" class="icon-btn" aria-label="Wishlist">♡</a>
+        <a href="{% url 'cart_page' %}" class="icon-btn" aria-label="Cart">🛒</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">✦ AI POWERED FASHION</span>
+            <h1>Your Style,<br><em>Powered by AI.</em></h1>
+            <p>Discover outfits personalized for your style, occasion, fit and budget.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'llm_recommendation' %}" class="btn btn-gold">✦ Try AI Stylist →</a>
+                <a href="#collections" class="btn btn-outline">Explore Collection</a>
+            </div>
+            <div class="hero-stats">
+                <div><b>1000+</b><span>Styles</span></div>
+                <div><b>✦</b><span>AI Recommendations</span></div>
+                <div><b>✓</b><span>In-Stock Only</span></div>
+                <div><b>⚡</b><span>Fast Delivery</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-orb"></div>
+            <div class="model-placeholder">14<br><span>MAHAVEER</span></div>
+            <div class="hero-card">AI Match <strong>96%</strong></div>
+        </div>
+    </section>
+
+    <section id="collections" class="section">
+        <div class="section-heading">
+            <span>EXPLORE COLLECTIONS</span>
+            <h2>Find Your Style</h2>
+            <p>From everyday casual to special occasions, we have it all.</p>
+        </div>
+
+        <div class="collections-grid">
+            {% for item in collection_items %}
+            <a class="collection-card" href="#products" data-category="{{ item.1 }}">
+                <div class="collection-image collection-{{ item.1 }}">
+                    <span>{{ item.0 }} →</span>
+                </div>
+            </a>
+            {% empty %}
+            <a class="collection-card" href="#products"><div class="collection-image collection-casual"><span>Casual →</span></div></a>
+            <a class="collection-card" href="#products"><div class="collection-image collection-formal"><span>Formal →</span></div></a>
+            <a class="collection-card" href="#products"><div class="collection-image collection-party"><span>Party Wear →</span></div></a>
+            <a class="collection-card" href="#products"><div class="collection-image collection-traditional"><span>Traditional →</span></div></a>
+            <a class="collection-card" href="#products"><div class="collection-image collection-streetwear"><span>Streetwear →</span></div></a>
+            <a class="collection-card" href="#products"><div class="collection-image collection-festive"><span>Festive →</span></div></a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="ai-banner">
+        <div class="ai-logo">✦</div>
+        <div>
+            <span>MEET YOUR</span>
+            <h2><em>AI Stylist</em> ✨</h2>
+            <p>Tell us the occasion, style and budget. Our AI creates the perfect outfit for you.</p>
+        </div>
+        <div class="ai-features">
+            <span>💬 Describe Your Need</span>
+            <span>⚙ AI Matching</span>
+            <span>👕 Personalized Outfits</span>
+            <span>✦ Style Suggestions</span>
+        </div>
+        <a href="{% url 'llm_recommendation' %}" class="btn btn-gold">Start Styling Now →</a>
+    </section>
+
+    <section id="products" class="section products-section">
+        <div class="section-heading products-heading">
+            <div>
+                <span>PERSONALIZED FOR YOU</span>
+                <h2>AI Picks For You</h2>
+                <p>Handpicked outfits based on availability and style.</p>
+            </div>
+            <a href="{% url 'llm_recommendation' %}" class="view-all">View AI Picks →</a>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            {% for product in featured_clothes %}
+            <article class="product-card" data-name="{{ product.name|lower }}" data-category="{{ product.category }}" data-style="{{ product.style }}">
+                <button class="heart" type="button">♡</button>
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="product-placeholder">{{ product.category|upper }}</div>
+                    {% endif %}
+                    <span class="match-badge">✦ AI Match 96%</span>
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <div class="product-bottom">
+                        <strong>₹{{ product.price }}</strong>
+                        {% if product.stock > 0 %}
+                        <span class="stock">● In Stock</span>
+                        {% else %}
+                        <span class="out-stock">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                    {% if product.stock > 0 %}
+                    <a class="product-btn" href="{% url 'outfit_detail' product.pk product.pk %}">View Style →</a>
+                    {% endif %}
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-products">
+                <h3>Your products will appear here</h3>
+                <p>Run migrations and your clothing seed script, then reload this page.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="tryon" class="tryon">
+        <div class="tryon-copy">
+            <span>AI EXPERIENCE</span>
+            <h2>Virtual <em>Try-On</em></h2>
+            <p>Upload your photo and preview how your selected fashion styles could look on you.</p>
+            <button id="tryOnButton" class="btn btn-purple">Try-On Now →</button>
+            <input id="tryOnInput" type="file" accept="image/*" hidden>
+        </div>
+        <div class="tryon-visual">
+            <div class="photo-frame">YOUR PHOTO</div>
+            <div class="arrow">→</div>
+            <div class="tryon-card">AI<br>STYLE</div>
+        </div>
+    </section>
+</main>
+
+<footer id="about">
+    <div>
+        <strong>14 Mahaveer Collection</strong>
+        <p>AI-powered fashion recommendations for your personal style.</p>
+    </div>
+    <p>© 2026 14 Mahaveer Collection</p>
+</footer>
+
+<script src="{% static 'recommend/js/home.js' %}"></script>
+</body>
+</html>

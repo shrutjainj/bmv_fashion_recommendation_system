@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recommendation Details</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 18px 7%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+        }
+
+        .outfits {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 20px;
+        }
+
+        .outfit {
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .outfit p {
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .score {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .reason {
+            margin-top: 10px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <strong>
+        Mahaveer Collection
+    </strong>
+
+    <span>
+
+        <a href="{% url 'shop_home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'recommendation_history' %}">
+            History
+        </a>
+
+    </span>
+
+</header>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>
+            AI Recommendation
+        </h1>
+
+        <br>
+
+        <strong>
+            User Request
+        </strong>
+
+        <p>
+            {{ history.user_request }}
+        </p>
+
+    </div>
+
+
+    {% if history.preferences %}
+
+    <div class="card">
+
+        <h2>
+            Extracted Preferences
+        </h2>
+
+        <br>
+
+        {% for key, value in history.preferences.items %}
+
+            {% if value %}
+
+            <p>
+                <strong>{{ key }}:</strong>
+                {{ value }}
+            </p>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="card">
+
+        <h2>
+            Recommended Outfits
+        </h2>
+
+        <br>
+
+        {% if history.recommendations %}
+
+        <div class="outfits">
+
+            {% for outfit in history.recommendations %}
+
+            <div class="outfit">
+
+                <h3>
+                    {{ outfit.shirt.name }}
+                    +
+                    {{ outfit.pant.name }}
+                </h3>
+
+                <br>
+
+                <p>
+                    👕 Shirt:
+                    {{ outfit.shirt.name }}
+                </p>
+
+                <p>
+                    🎨 Shirt Color:
+                    {{ outfit.shirt.color }}
+                </p>
+
+                <p>
+                    👖 Pant:
+                    {{ outfit.pant.name }}
+                </p>
+
+                <p>
+                    🎨 Pant Color:
+                    {{ outfit.pant.color }}
+                </p>
+
+                {% if outfit.final_score %}
+
+                <div class="score">
+
+                    ⭐ Score:
+                    {{ outfit.final_score|floatformat:1 }}
+
+                </div>
+
+                {% endif %}
+
+
+                {% if outfit.color_reason %}
+
+                <div class="reason">
+
+                    <strong>
+                        AI Reason:
+                    </strong>
+
+                    {{ outfit.color_reason }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p>
+            No recommendations were stored.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

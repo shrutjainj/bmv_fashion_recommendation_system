@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recommendation History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .title {
+            margin-bottom: 30px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.07);
+        }
+
+        .request {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .date {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .preferences {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <strong>
+        Mahaveer Collection
+    </strong>
+
+    <nav>
+
+        <a href="{% url 'shop_home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'llm_recommendation' %}">
+            AI Stylist
+        </a>
+
+        <a href="{% url 'cart_page' %}">
+            Cart
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="title">
+
+        <h1>
+            Recommendation History
+        </h1>
+
+        <p>
+            Your previous AI styling requests.
+        </p>
+
+    </div>
+
+
+    {% if histories %}
+
+        {% for history in histories %}
+
+        <div class="history-card">
+
+            <div class="request">
+                {{ history.user_request }}
+            </div>
+
+            <div class="date">
+                {{ history.created_at|date:"d M Y, h:i A" }}
+            </div>
+
+
+            {% if history.preferences %}
+
+            <div class="preferences">
+
+                {% for key, value in history.preferences.items %}
+
+                    {% if value %}
+
+                    <div class="tag">
+                        <strong>{{ key }}:</strong>
+                        {{ value }}
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <a
+                href="{% url 'recommendation_history_detail' history.pk %}"
+                class="btn"
+            >
+                View Recommendation
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>
+                No history yet
+            </h2>
+
+            <p style="margin-top:10px;">
+                Use the AI Stylist to create your first recommendation.
+            </p>
+
+            <br>
+
+            <a
+                href="{% url 'llm_recommendation' %}"
+                class="btn"
+            >
+                Try AI Stylist
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

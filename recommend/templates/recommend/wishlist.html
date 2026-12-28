@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Wishlist</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: #111;
+            color: white;
+            padding: 18px 7%;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        button {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .remove {
+            background: #dc3545;
+            color: white;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <strong>
+        14 Mahaveer Collection
+    </strong>
+
+    <a href="/">
+        Home
+    </a>
+
+    <a href="{% url 'cart_page' %}">
+        🛒 Cart
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>
+        ❤️ My Wishlist
+    </h1>
+
+
+    {% if wishlist_items %}
+
+        <div class="grid">
+
+            {% for item in wishlist_items %}
+
+                <div class="card">
+
+                    <h3>
+                        {{ item.clothing.name }}
+                    </h3>
+
+                    <p>
+                        Category:
+                        {{ item.clothing.category }}
+                    </p>
+
+                    <p>
+                        Color:
+                        {{ item.clothing.color }}
+                    </p>
+
+                    <p>
+                        Style:
+                        {{ item.clothing.style }}
+                    </p>
+
+                    <div class="price">
+                        ₹{{ item.clothing.price }}
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="{% url 'remove_from_wishlist' item.clothing.pk %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            class="remove"
+                            type="submit"
+                        >
+                            Remove ❤️
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>
+                Your wishlist is empty ❤️
+            </h2>
+
+            <p>
+                Save products you like and find
+                them later.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

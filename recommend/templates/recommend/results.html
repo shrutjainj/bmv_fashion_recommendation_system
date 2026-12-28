@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d25">
+    <title>Your Outfit Matches | Mahaveer Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'recommend/css/style.css' %}">
+</head>
+<body class="results-page">
+    <div class="announcement-bar"><span class="announcement-dot"></span> YOUR STYLE. YOUR STORY. YOUR MAHAVEER COLLECTION.</div>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-copy"><strong>MAHAVEER</strong><small>COLLECTION</small></span></a>
+            <nav class="main-nav results-nav"><a href="/">Home</a><a class="nav-cta" href="/#stylist">Try another look <span aria-hidden="true">↗</span></a></nav>
+        </div>
+    </header>
+    <main class="results-main">
+        <section class="results-hero">
+            <div class="container">
+                <div class="eyebrow"><span class="eyebrow-line"></span> YOUR STYLE EDIT</div>
+                <h1>Here’s a look at<br><em>your possibilities.</em></h1>
+                <p class="results-lede">Hi {{ user.name|default:"there" }}, here are outfit combinations based on the preferences you shared.</p>
+                <div class="preference-chips">
+                    <span><small>OCCASION</small>{{ user.occasion|title }}</span>
+                    <span><small>SHIRT STYLE</small>{{ user.shirt_style|title }}</span>
+                    <span><small>PANT PREFERENCE</small>{{ user.pant_style|title }}</span>
+                    <span><small>COLOUR GUIDE</small>{{ user.skin_tone|title }}</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="recommendations-section">
+            <div class="container">
+                <div class="results-section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CURATED COMBINATIONS</div><h2>Your outfit matches</h2></div><a class="text-link" href="/#stylist">Edit preferences ↗</a></div>
+                {% if recommendations %}
+                    <div class="recommendation-grid">
+                        {% for item in recommendations %}
+                            <article class="recommendation-card">
+                                <div class="outfit-visual">
+                                    <div class="garment-panel shirt-panel">
+                                        {% if item.shirt_image %}<img src="{{ item.shirt_image }}" alt="{{ item.shirt }}" loading="lazy">{% else %}<div class="garment-placeholder shirt-placeholder"><span>SHIRT</span><i>✳</i></div>{% endif %}
+                                        <span class="garment-label">01 / SHIRT</span>
+                                    </div>
+                                    <div class="garment-panel pant-panel">
+                                        {% if item.pant_image %}<img src="{{ item.pant_image }}" alt="{{ item.pant }}" loading="lazy">{% else %}<div class="garment-placeholder pant-placeholder"><span>PANTS</span><i>⌁</i></div>{% endif %}
+                                        <span class="garment-label">02 / PANTS</span>
+                                    </div>
+                                    <span class="match-number">LOOK {{ forloop.counter|stringformat:"02d" }}</span>
+                                </div>
+                                <div class="recommendation-info">
+                                    <div class="recommendation-topline"><span class="match-tag">OUTFIT MATCH</span><span class="score-tag">{{ item.score|floatformat:0 }}% match score</span></div>
+                                    <h3>{{ item.shirt }} <span>+</span> {{ item.pant }}</h3>
+                                    <div class="item-details">
+                                        <div><span class="color-dot" aria-hidden="true"></span><span><small>SHIRT COLOUR</small><strong>{{ item.shirt_color|title }}</strong></span></div>
+                                        <div><span class="color-dot color-dot-alt" aria-hidden="true"></span><span><small>PANT COLOUR</small><strong>{{ item.pant_color|title }}</strong></span></div>
+                                    </div>
+                                    {% if item.total_price %}<div class="outfit-price-row"><span>Complete look</span><strong>₹{{ item.total_price|floatformat:0 }}</strong></div>{% endif %}
+                                    <div class="recommendation-footer"><span class="score-caption">A suggestion to get you started</span><a href="/#stylist" class="small-arrow-link" aria-label="Explore another look">↗</a></div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-state-icon">✳</div>
+                        <h3>We need a few more pieces to style this look.</h3>
+                        <p>No matching in-stock shirt and pant combination was found. Add products in the Django admin and check that shirt styles, pant types and occasion fields match your selections.</p>
+                        <a class="button button-dark" href="/admin/">Open product admin <span aria-hidden="true">↗</span></a>
+                    </div>
+                {% endif %}
+                <div class="results-note"><span aria-hidden="true">✦</span><p>These recommendations are generated from the products and rules currently in the website. Product availability and final prices should be confirmed with the store before purchase.</p></div>
+                <div class="results-bottom-cta"><div><span class="form-kicker">NOT YOUR VIBE?</span><h2>Your style, your call.</h2><p>Change your preferences and explore a different combination.</p></div><a class="button button-green" href="/#stylist">Build another look <span aria-hidden="true">↗</span></a></div>
+            </div>
+            <a href="{% url 'shop_home' %}" class="ai-nav-btn">
+    ← Back to Home
+</a>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="/"><span class="brand-mark">M</span><span class="brand-copy"><strong>MAHAVEER</strong><small>COLLECTION</small></span></a><p>Find your style. Make it yours.</p><a class="footer-top" href="#top">Back to top ↑</a></div><div class="container footer-bottom"><span>© {% now "Y" %} Mahaveer Collection</span><span>Thoughtfully styled, locally loved.</span></div></footer>
+</body>
+</html>

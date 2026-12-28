@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Outfit Details | Mahaveer Collection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header strong {
+            font-size: 20px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+        }
+
+        .outfit {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #777;
+        }
+
+        .items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .item {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .image {
+            height: 350px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+        }
+
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 20px;
+        }
+
+        .info h2 {
+            margin-bottom: 12px;
+        }
+
+        .info p {
+            margin: 8px 0;
+            color: #666;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #111 !important;
+            margin-top: 15px !important;
+        }
+
+        /* Interaction */
+
+        .interaction-box {
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 12px;
+            background: #f8f8f8;
+            text-align: center;
+        }
+
+        .interaction-box h3 {
+            margin-bottom: 15px;
+        }
+
+        .interaction-box form {
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .like-btn,
+        .dislike-btn {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .like-btn {
+            background: #222;
+            color: white;
+        }
+
+        .dislike-btn {
+            background: #ddd;
+            color: #222;
+        }
+
+        .like-btn:hover,
+        .dislike-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Cart */
+
+        .cart-section {
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            max-width: 500px;
+            padding: 16px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #111;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-cart-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .cart-link {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: #111;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cart-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            header strong {
+                font-size: 16px;
+            }
+
+            header a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .outfit {
+                padding: 18px;
+            }
+
+            .title h1 {
+                font-size: 25px;
+            }
+
+            .items {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <strong>Mahaveer Collection</strong>
+
+    <div>
+        <a href="{% url 'shop_home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'cart_page' %}">
+            🛒 Cart
+        </a>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <div class="outfit">
+
+        <!-- TITLE -->
+
+        <div class="title">
+
+            <h1>
+                Recommended Outfit
+            </h1>
+
+            <p>
+                AI-powered outfit recommendation
+            </p>
+
+        </div>
+
+
+        <div class="items">
+
+            <!-- ================= SHIRT ================= -->
+
+            <div>
+
+                <div class="item">
+
+                    <div class="image">
+
+                        {% if shirt.image %}
+
+                            <img
+                                src="{{ shirt.image.url }}"
+                                alt="{{ shirt.name }}"
+                            >
+
+                        {% else %}
+
+                            No Image
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="info">
+
+                        <h2>
+                            {{ shirt.name }}
+                        </h2>
+
+                        <p>
+                            Category: {{ shirt.category }}
+                        </p>
+
+                        <p>
+                            Color: {{ shirt.color }}
+                        </p>
+
+                        <p>
+                            Style: {{ shirt.style }}
+                        </p>
+
+                        <p>
+                            Fit: {{ shirt.fit }}
+                        </p>
+
+                        <p>
+                            Stock: {{ shirt.stock }}
+                        </p>
+
+                        <p class="price">
+                            ₹{{ shirt.price }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SHIRT INTERACTION -->
+
+                <div class="interaction-box">
+
+                    <h3>
+                        What do you think about this shirt?
+                    </h3>
+
+                    <form
+                        method="POST"
+                        action="{% url 'track_interaction' shirt.pk 'like' %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="like-btn"
+                        >
+                            ❤️ Like Shirt
+                        </button>
+
+                    </form>
+
+
+                    <form
+                        method="POST"
+                        action="{% url 'track_interaction' shirt.pk 'dislike' %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="dislike-btn"
+                        >
+                            👎 Dislike Shirt
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= PANT ================= -->
+
+            <div>
+
+                <div class="item">
+
+                    <div class="image">
+
+                        {% if pant.image %}
+
+                            <img
+                                src="{{ pant.image.url }}"
+                                alt="{{ pant.name }}"
+                            >
+
+                        {% else %}
+
+                            No Image
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="info">
+
+                        <h2>
+                            {{ pant.name }}
+                        </h2>
+
+                        <p>
+                            Category: {{ pant.category }}
+                        </p>
+
+                        <p>
+                            Color: {{ pant.color }}
+                        </p>
+
+                        <p>
+                            Style: {{ pant.style }}
+                        </p>
+
+                        <p>
+                            Fit: {{ pant.fit }}
+                        </p>
+
+                        <p>
+                            Stock: {{ pant.stock }}
+                        </p>
+
+                        <p class="price">
+                            ₹{{ pant.price }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PANT INTERACTION -->
+
+                <div class="interaction-box">
+
+                    <h3>
+                        What do you think about these pants?
+                    </h3>
+
+                    <form
+                        method="POST"
+                        action="{% url 'track_interaction' pant.pk 'like' %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="like-btn"
+                        >
+                            ❤️ Like Pant
+                        </button>
+
+                    </form>
+
+
+                    <form
+                        method="POST"
+                        action="{% url 'track_interaction' pant.pk 'dislike' %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="dislike-btn"
+                        >
+                            👎 Dislike Pant
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CART ================= -->
+
+        <div class="cart-section">
+
+            <form
+                method="POST"
+                action="{% url 'add_to_cart' shirt.pk pant.pk %}"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="add-cart-btn"
+                >
+                    🛒 Add Complete Outfit to Cart
+                </button>
+
+            </form>
+
+
+            <a
+                href="{% url 'cart_page' %}"
+                class="cart-link"
+            >
+                View Cart →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

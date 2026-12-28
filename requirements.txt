@@ -1,0 +1,10 @@
+Django>=6.1,<6.2
+djangorestframework
+Pillow
+pandas
+numpy
+ollama
+gunicorn
+whitenoise
+dj-database-url
+psycopg[binary]

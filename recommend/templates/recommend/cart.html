@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Cart | 14 Mahaveer Collection</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: #111;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .empty-cart {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .product-info h3 {
+            margin: 5px 0;
+        }
+
+        .product-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-box form {
+            display: inline;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 8px;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .quantity {
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .summary {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 25px;
+            text-align: right;
+        }
+
+        .total {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            display: inline-block;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            margin-right: 10px;
+            color: #111;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .summary {
+                text-align: left;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<nav class="navbar">
+
+    <strong>
+        14 Mahaveer Collection
+    </strong>
+
+    <div>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="{% url 'llm_recommendation' %}">
+            AI Stylist
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>
+        🛒 My Cart
+    </h1>
+
+
+    {% if cart_items %}
+
+        {% for item in cart_items %}
+
+            <div class="cart-item">
+
+                <div class="product-info">
+
+                    <h3>
+                        👕 {{ item.shirt.name }}
+                    </h3>
+
+                    <p>
+                        Shirt:
+                        ₹{{ item.shirt_price }}
+                    </p>
+
+                    <h3>
+                        👖 {{ item.pant.name }}
+                    </h3>
+
+                    <p>
+                        Pant:
+                        ₹{{ item.pant_price }}
+                    </p>
+
+                    <p>
+                        Outfit Price:
+                        ₹{{ item.outfit_price }}
+                    </p>
+
+                </div>
+
+
+                <div class="quantity-box">
+
+                    <form
+                        method="POST"
+                        action="{% url 'update_cart_quantity' item.index 'decrease' %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            class="quantity-btn"
+                            type="submit"
+                        >
+                            −
+                        </button>
+
+                    </form>
+
+
+                    <span class="quantity">
+                        {{ item.quantity }}
+                    </span>
+
+
+                    <form
+                        method="POST"
+                        action="{% url 'update_cart_quantity' item.index 'increase' %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            class="quantity-btn"
+                            type="submit"
+                        >
+                            +
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div>
+
+                    <div class="price">
+                        ₹{{ item.item_total }}
+                    </div>
+
+                    <br>
+
+                    <form
+                        method="POST"
+                        action="{% url 'remove_from_cart' item.index %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            class="remove-btn"
+                            type="submit"
+                        >
+                            🗑 Remove
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+
+        <div class="summary">
+
+            <div class="total">
+
+                Total:
+                ₹{{ total_amount }}
+
+            </div>
+
+
+            <a
+                href="/"
+                class="continue-btn"
+            >
+                ← Continue Shopping
+            </a>
+
+
+            <a
+                href="{% url 'checkout' %}"
+                class="checkout-btn"
+            >
+                Proceed to Checkout →
+            </a>
+
+        </div>
+
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>
+                Your cart is empty 🛒
+            </h2>
+
+            <p>
+                Let our AI stylist find your perfect outfit.
+            </p>
+
+            <br>
+
+            <a
+                href="{% url 'llm_recommendation' %}"
+                class="checkout-btn"
+            >
+                🤖 Get AI Recommendations
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

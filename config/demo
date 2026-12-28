@@ -1,0 +1,9 @@
+create database student;
+use student;
+
+create table department(id int primary key, deptna varchar);
+
+create table class(idc int primary, name char, foreign key(id) references department(id));
+
+create table d(id int primary key, name char);
+create table a(aid int primary key, age int, name char, city varchar, foreign key(id) references d(id));

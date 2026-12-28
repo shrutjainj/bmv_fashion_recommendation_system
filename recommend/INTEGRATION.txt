@@ -1,0 +1,13 @@
+14 MAHAVEER COLLECTION - FINAL FRONTEND
+
+1. Copy templates/recommend/home.html into your Django templates/recommend/ folder.
+2. Copy static/recommend/css/home.css and static/recommend/js/home.js into your static folder.
+3. The template expects these URL names:
+   shop_home, llm_recommendation, wishlist_page, cart_page, outfit_detail.
+4. It expects context variables:
+   featured_clothes and collection_items.
+5. Product images are loaded from Clothing.image when available.
+6. If Clothing.image is empty, the page shows a styled placeholder.
+7. The included design_reference/homepage_design_reference.png is the visual target.
+
+No React is used. The frontend is Django templates + CSS + vanilla JavaScript.
